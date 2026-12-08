@@ -1,0 +1,814 @@
+/*
+ * General Orbit magnetometer section — scoped styles.
+ *
+ * Scoping strategy
+ *  - Every class is prefixed `gom-` and every rule is anchored under `.gom-root`,
+ *    so nothing here can restyle the host page.
+ *  - The embed build renders inside a Shadow DOM, so host-page rules cannot
+ *    restyle the component either.
+ *  - Inherited properties (font, color, letter-spacing, …) are reset on
+ *    `.gom-root` so host typography doesn't leak in.
+ *
+ * Design tokens were sampled from generalorbit.com (Dec 2026) — see
+ * docs/DESIGN_SYSTEM.md. Override any token by setting the matching property on
+ * the host page with the `--go-mag-` prefix, e.g.
+ *   general-orbit-magnetometer { --go-mag-accent: #d64127; --go-mag-font: 'Inter', sans-serif; }
+ * (custom properties inherit through the Shadow DOM boundary).
+ */
+
+.gom-root {
+  --gom-bg: var(--go-mag-bg, #12181e);
+  --gom-surface: var(--go-mag-surface, #151b21);
+  --gom-text: var(--go-mag-text, #eef1f2);
+  --gom-muted: var(--go-mag-muted, #b5b5b5);
+  --gom-subtle: var(--go-mag-subtle, #8f9499);
+  --gom-accent: var(--go-mag-accent, #d64127);
+  --gom-accent-text: var(--go-mag-accent-text, #e8644b); /* accent tint for small text (AA contrast on --gom-bg) */
+  --gom-accent-on-light: var(--go-mag-accent-on-light, #b8361f); /* accent for text on the off-white button (AA) */
+  --gom-amber: var(--go-mag-amber, #c17d2c);
+  --gom-rule: var(--go-mag-rule, rgba(238, 241, 242, 0.14));
+  --gom-grid: var(--go-mag-grid, rgba(238, 241, 242, 0.07));
+  --gom-font: var(--go-mag-font, 'Space Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial,
+    sans-serif);
+  --gom-ease: var(--go-mag-ease, cubic-bezier(0.65, 0, 0.35, 1));
+
+  container-type: inline-size;
+  container-name: gom;
+  display: block;
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0;
+  background: var(--gom-bg);
+  color: var(--gom-text);
+  font-family: var(--gom-font);
+  font-size: 16px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.6;
+  letter-spacing: normal;
+  word-spacing: normal;
+  text-align: left;
+  text-transform: none;
+  text-indent: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.gom-root *,
+.gom-root *::before,
+.gom-root *::after {
+  box-sizing: border-box;
+}
+
+.gom-root :where(h2, h3, p, button, figure, figcaption, ul, li) {
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  text-transform: none;
+  border: 0;
+  background: none;
+  list-style: none;
+}
+
+/* ---------- Header ---------- */
+
+.gom-root .gom-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px 48px;
+  align-items: end;
+  padding: 0 0 40px;
+}
+
+.gom-root .gom-eyebrow {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  margin-bottom: 20px;
+  color: var(--gom-accent-text);
+  font-size: 14px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.gom-root .gom-eyebrow-label {
+  color: var(--gom-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 12px;
+}
+
+.gom-root .gom-title {
+  font-size: clamp(30px, 6.2cqi, 68px);
+  font-weight: 500;
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--gom-text);
+  text-wrap: balance;
+}
+
+.gom-root .gom-title-accent {
+  color: var(--gom-accent);
+}
+
+.gom-root .gom-intro {
+  max-width: 46ch;
+  color: var(--gom-muted);
+  font-size: 17px;
+  line-height: 1.6;
+  justify-self: end;
+}
+
+/* ---------- Two-column body ---------- */
+
+.gom-root .gom-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) minmax(0, 0.95fr);
+  border: 1px solid var(--gom-rule);
+}
+
+.gom-root .gom-cell--scene {
+  display: flex;
+  flex-direction: column;
+}
+
+.gom-root .gom-cell-label {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gom-text);
+}
+
+.gom-root .gom-cell-label--overlay {
+  padding: 28px 24px 0;
+}
+
+.gom-root .gom-cell-num {
+  color: var(--gom-accent-text);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.gom-root .gom-cell {
+  position: relative;
+  min-width: 0;
+}
+
+.gom-root .gom-cell + .gom-cell {
+  border-left: 1px solid var(--gom-rule);
+}
+
+/* Crosshair markers echo the "+" motifs used across generalorbit.com */
+.gom-root .gom-cross {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  pointer-events: none;
+}
+.gom-root .gom-cross::before,
+.gom-root .gom-cross::after {
+  content: '';
+  position: absolute;
+  background: var(--gom-accent);
+}
+.gom-root .gom-cross::before {
+  left: 50%;
+  top: 0;
+  width: 1px;
+  height: 100%;
+}
+.gom-root .gom-cross::after {
+  top: 50%;
+  left: 0;
+  height: 1px;
+  width: 100%;
+}
+.gom-root .gom-cross--tl {
+  top: -14px;
+  left: -14px;
+}
+.gom-root .gom-cross--br {
+  bottom: -14px;
+  right: -14px;
+}
+
+/* ---------- Scene (left) ---------- */
+
+.gom-root .gom-scene {
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.gom-root .gom-scene-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 600 / 460;
+  margin: auto 0;
+}
+
+.gom-root .gom-scene-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.gom-root .gom-scene-label {
+  position: absolute;
+  transform: translate(-50%, 0);
+  font-size: 12px;
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gom-muted);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.gom-root .gom-scene-label--sensor {
+  color: var(--gom-text);
+}
+
+.gom-root .gom-scene-label--source {
+  color: var(--gom-amber);
+}
+
+.gom-root .gom-scene-label--field {
+  transform: none;
+  text-transform: none;
+  letter-spacing: 0.01em;
+  color: var(--gom-subtle);
+}
+
+.gom-root .gom-scene-note {
+  position: absolute;
+  transform: translate(-50%, 0);
+  max-width: 190px;
+  font-size: 11px;
+  line-height: 1.35;
+  text-align: center;
+  color: var(--gom-subtle);
+  white-space: normal;
+  opacity: 0;
+  transition: opacity 600ms var(--gom-ease);
+  pointer-events: none;
+}
+
+.gom-root[data-state='filtered'] .gom-scene-note {
+  opacity: 1;
+}
+
+/* Interference visuals: dimmed (not removed) once filtering is applied — the
+   electronics still emit; the software removes their contribution from the data. */
+.gom-root .gom-interference {
+  transition: opacity 750ms var(--gom-ease);
+}
+.gom-root[data-state='filtered'] .gom-interference {
+  opacity: 0.28;
+}
+
+.gom-root .gom-dipole-line {
+  fill: none;
+  stroke: var(--gom-amber);
+  stroke-width: 1;
+  stroke-dasharray: 3 5;
+  stroke-opacity: 0.75;
+  animation: gom-dash 3.2s linear infinite;
+}
+
+.gom-root .gom-pulse {
+  fill: none;
+  stroke: var(--gom-amber);
+  stroke-width: 1.25;
+  transform-box: view-box;
+  animation: gom-pulse 2.4s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+  opacity: 0;
+}
+.gom-root .gom-pulse:nth-child(2) {
+  animation-delay: 0.8s;
+}
+.gom-root .gom-pulse:nth-child(3) {
+  animation-delay: 1.6s;
+}
+
+.gom-root[data-state='filtered'] .gom-pulse {
+  animation-duration: 3.6s;
+}
+
+@keyframes gom-dash {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+@keyframes gom-pulse {
+  0% {
+    transform: scale(0.35);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+.gom-root .gom-field-line {
+  stroke: var(--gom-text);
+  stroke-opacity: 0.16;
+  stroke-width: 1;
+  fill: none;
+}
+
+.gom-root .gom-field-arrow {
+  fill: none;
+  stroke: var(--gom-text);
+  stroke-opacity: 0.32;
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.gom-root .gom-vector {
+  stroke: var(--gom-text);
+  stroke-width: 2;
+  stroke-linecap: round;
+  fill: none;
+  transition: stroke 600ms var(--gom-ease);
+}
+.gom-root .gom-vector-head {
+  fill: var(--gom-text);
+  transition: fill 600ms var(--gom-ease);
+}
+.gom-root[data-state='filtered'] .gom-vector {
+  stroke: var(--gom-accent);
+}
+.gom-root[data-state='filtered'] .gom-vector-head {
+  fill: var(--gom-accent);
+}
+
+/* ---------- Measurement panel (right) ---------- */
+
+.gom-root .gom-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  height: 100%;
+  padding: 28px 28px 30px;
+}
+
+.gom-root .gom-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gom-text);
+  min-height: 24px;
+}
+
+.gom-root .gom-status-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  background: var(--gom-muted);
+  transition: background-color 600ms var(--gom-ease);
+}
+.gom-root[data-state='filtered'] .gom-status-dot {
+  background: var(--gom-accent);
+}
+
+.gom-root .gom-explain {
+  color: var(--gom-muted);
+  font-size: 15px;
+  line-height: 1.55;
+  min-height: calc(15px * 1.55 * 2);
+}
+
+.gom-root .gom-graph {
+  position: relative;
+  width: 100%;
+  height: 260px;
+  flex: 1 1 auto;
+  min-height: 220px;
+}
+
+.gom-root .gom-graph-svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: visible;
+}
+
+.gom-root .gom-axis-text {
+  font-family: var(--gom-font);
+  font-size: 11px;
+  fill: var(--gom-subtle);
+}
+
+.gom-root .gom-gridline {
+  stroke: var(--gom-grid);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.gom-root .gom-axisline {
+  stroke: var(--gom-rule);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.gom-root .gom-trace {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.gom-root .gom-trace--main {
+  stroke: var(--gom-text);
+  stroke-width: 1.5;
+  transition: stroke 600ms var(--gom-ease);
+}
+.gom-root[data-state='filtered'] .gom-trace--main {
+  stroke: var(--gom-accent);
+  stroke-width: 2;
+}
+
+.gom-root .gom-trace--ghost {
+  stroke: var(--gom-text);
+  stroke-width: 1;
+  stroke-opacity: 0.2;
+  opacity: 0;
+  transition: opacity 600ms var(--gom-ease);
+}
+.gom-root[data-state='filtered'] .gom-trace--ghost {
+  opacity: 1;
+}
+
+.gom-root .gom-playhead {
+  stroke: var(--gom-text);
+  stroke-opacity: 0.35;
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+.gom-root .gom-playhead-dot {
+  fill: var(--gom-bg);
+  stroke: var(--gom-text);
+  stroke-width: 1.5;
+  transition: stroke 600ms var(--gom-ease);
+}
+.gom-root[data-state='filtered'] .gom-playhead-dot {
+  stroke: var(--gom-accent);
+}
+
+.gom-root .gom-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  font-size: 13px;
+  color: var(--gom-muted);
+  min-height: 20px;
+}
+
+.gom-root .gom-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: opacity 500ms var(--gom-ease);
+}
+
+.gom-root .gom-legend-swatch {
+  display: inline-block;
+  width: 18px;
+  height: 0;
+  border-top: 2px solid var(--gom-text);
+}
+.gom-root .gom-legend-swatch--filtered {
+  border-top-color: var(--gom-accent);
+}
+.gom-root .gom-legend-swatch--ghost {
+  border-top: 1px solid rgba(238, 241, 242, 0.35);
+}
+
+.gom-root .gom-legend-item--filtered,
+.gom-root .gom-legend-item--ghost {
+  display: none;
+}
+.gom-root[data-state='filtered'] .gom-legend-item--filtered,
+.gom-root[data-state='filtered'] .gom-legend-item--ghost {
+  display: inline-flex;
+}
+.gom-root[data-state='filtered'] .gom-legend-item--raw {
+  display: none;
+}
+
+/* ---------- Primary control: mirrors the site's "Contact Us  →" button ---------- */
+
+.gom-root .gom-action {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 2px;
+  align-self: flex-start;
+  cursor: pointer;
+  font-family: var(--gom-font);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.gom-root .gom-action-label,
+.gom-root .gom-action-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gom-text);
+  color: var(--gom-accent-on-light);
+  border: 1px solid var(--gom-text);
+  transition:
+    background-color 220ms var(--gom-ease),
+    color 220ms var(--gom-ease),
+    border-color 220ms var(--gom-ease);
+}
+
+.gom-root .gom-action-label {
+  padding: 14px 20px;
+  min-height: 48px;
+  white-space: nowrap;
+}
+
+.gom-root .gom-action-icon {
+  width: 48px;
+  min-height: 48px;
+  font-size: 18px;
+}
+
+.gom-root .gom-action-icon svg {
+  width: 18px;
+  height: 18px;
+  transition: transform 300ms var(--gom-ease);
+}
+
+.gom-root .gom-action:hover .gom-action-label,
+.gom-root .gom-action:hover .gom-action-icon {
+  background: var(--gom-accent);
+  border-color: var(--gom-accent);
+  color: #ffffff;
+}
+
+.gom-root .gom-action:focus-visible {
+  outline: 2px solid var(--gom-accent-text);
+  outline-offset: 4px;
+}
+
+.gom-root[data-state='filtered'] .gom-action-icon svg {
+  transform: rotate(180deg);
+}
+
+/* ---------- Survey map (third panel) ---------- */
+
+.gom-root .gom-map {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+  padding: 28px 24px 26px;
+}
+
+.gom-root .gom-map-text {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.gom-root .gom-explain--small {
+  font-size: 14px;
+  min-height: calc(14px * 1.55 * 3);
+}
+
+.gom-root .gom-map-stage {
+  position: relative;
+  margin-top: auto;
+}
+
+.gom-root .gom-map-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--gom-rule);
+}
+
+.gom-root .gom-map-caption {
+  display: block;
+  margin-top: 8px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--gom-subtle);
+}
+
+.gom-root .gom-contour {
+  fill: none;
+  stroke-width: 1;
+  stroke-linecap: round;
+}
+.gom-root .gom-contour--pos {
+  stroke: var(--gom-accent);
+}
+.gom-root .gom-contour--neg {
+  stroke: var(--gom-amber);
+  stroke-dasharray: 3 3;
+}
+.gom-root .gom-contour--zero {
+  stroke: var(--gom-text);
+  stroke-opacity: 0.18;
+}
+
+.gom-root .gom-map-mark {
+  font-family: var(--gom-font);
+  font-size: 18px;
+  font-weight: 500;
+  paint-order: stroke;
+  stroke: var(--gom-bg);
+  stroke-width: 4px;
+}
+.gom-root .gom-map-mark--pos {
+  fill: var(--gom-accent-text);
+}
+.gom-root .gom-map-mark--neg {
+  fill: var(--gom-amber);
+}
+
+.gom-root .gom-track {
+  stroke: var(--gom-text);
+  stroke-opacity: 0.55;
+  stroke-width: 1.25;
+  stroke-dasharray: 2 4;
+  stroke-linecap: round;
+}
+.gom-root .gom-track-head,
+.gom-root .gom-track-start {
+  fill: var(--gom-text);
+  fill-opacity: 0.6;
+}
+.gom-root .gom-track-trail {
+  stroke: var(--gom-text);
+  stroke-opacity: 0.7;
+  stroke-width: 1.5;
+  transition: stroke 600ms var(--gom-ease);
+}
+.gom-root[data-state='filtered'] .gom-track-trail {
+  stroke: var(--gom-accent);
+  stroke-opacity: 1;
+}
+.gom-root .gom-map-marker {
+  fill: var(--gom-bg);
+  stroke: var(--gom-text);
+  stroke-width: 2;
+  transition: stroke 600ms var(--gom-ease);
+}
+.gom-root[data-state='filtered'] .gom-map-marker {
+  stroke: var(--gom-accent);
+}
+
+.gom-root .gom-legend-swatch--amber {
+  border-top: 2px dashed var(--gom-amber);
+}
+.gom-root .gom-legend-swatch--track {
+  border-top: 2px dotted rgba(238, 241, 242, 0.6);
+}
+
+/* ---------- Footer / disclaimer ---------- */
+
+.gom-root .gom-disclaimer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 24px;
+  padding-top: 16px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--gom-subtle);
+}
+
+.gom-root .gom-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Responsive: respond to the component's own width ---------- */
+
+/* Medium widths: sensor + graph side by side, map as a full-width row below. */
+@container gom (max-width: 1099px) {
+  .gom-root .gom-grid {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  }
+  .gom-root .gom-cell--map {
+    grid-column: 1 / -1;
+    border-left: 0;
+    border-top: 1px solid var(--gom-rule);
+  }
+  .gom-root .gom-map {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: 28px;
+    align-items: start;
+  }
+  .gom-root .gom-explain--small {
+    min-height: 0;
+  }
+}
+
+@container gom (max-width: 860px) {
+  /* Corner crosses sit outside the frame; hide them where the host may have no gutter. */
+  .gom-root .gom-cross {
+    display: none;
+  }
+  .gom-root .gom-header {
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: 28px;
+  }
+  .gom-root .gom-intro {
+    justify-self: start;
+    font-size: 16px;
+  }
+  .gom-root .gom-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gom-root .gom-cell + .gom-cell {
+    border-left: 0;
+    border-top: 1px solid var(--gom-rule);
+  }
+  .gom-root .gom-panel {
+    padding: 22px 18px 24px;
+  }
+  .gom-root .gom-cell-label--overlay {
+    padding: 22px 18px 0;
+  }
+  .gom-root .gom-map {
+    display: flex;
+    gap: 14px;
+    padding: 22px 18px 24px;
+  }
+  .gom-root .gom-graph {
+    height: 230px;
+    flex: none;
+  }
+}
+
+@container gom (max-width: 420px) {
+  .gom-root .gom-action {
+    align-self: stretch;
+  }
+  .gom-root .gom-action-label {
+    flex: 1 1 auto;
+    white-space: normal;
+    text-align: center;
+    padding: 14px 14px;
+  }
+  .gom-root .gom-scene-label {
+    font-size: 10px;
+  }
+  .gom-root .gom-scene-note {
+    display: none;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .gom-root *,
+  .gom-root *::before,
+  .gom-root *::after {
+    animation: none !important;
+    transition-duration: 1ms !important;
+  }
+  .gom-root .gom-pulse {
+    opacity: 0;
+  }
+}

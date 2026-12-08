@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Embed test · General Orbit magnetometer widget</title>
+    <!-- Stands in for the host site's own font loading (the widget inherits the page's Space Grotesk). -->
+    <script type="module">
+      import '@fontsource/space-grotesk/400.css';
+      import '@fontsource/space-grotesk/500.css';
+    </script>
+    <!--
+      Deliberately hostile host styles: the widget must look identical despite them.
+      This page uses NO React and NO build step — only the embed bundle.
+    -->
+    <style>
+      body {
+        margin: 0;
+        padding: 40px 24px;
+        background: #12181e;
+        color: #eef1f2;
+        font-family: 'Space Grotesk', sans-serif;
+      }
+      h2 { font-size: 12px !important; color: lime; letter-spacing: 1em; }
+      p { margin: 40px; color: hotpink; font-family: Georgia, serif; }
+      button { border-radius: 30px; background: yellow; font-size: 30px; }
+      * { text-transform: lowercase; }
+      .wrap { max-width: 1200px; margin: 0 auto; }
+      .controls { margin: 0 auto 24px; max-width: 1200px; text-transform: none; }
+      .controls button { font-size: 14px; border-radius: 0; background: #eef1f2; padding: 8px 12px; text-transform: none; }
+    </style>
+  </head>
+  <body>
+    <div class="controls">
+      <button type="button" id="remove">Remove widget (tests cleanup)</button>
+      <button type="button" id="add">Re-add widget</button>
+      <span id="log" style="margin-left: 12px; font-size: 13px; text-transform: none"></span>
+    </div>
+
+    <div class="wrap">
+      <!-- The integration snippet General Orbit would paste into a Webflow Embed element: -->
+      <div id="general-orbit-magnetometer" data-section-index="[06]"></div>
+    </div>
+
+    <script src="./embed/general-orbit-magnetometer.js" defer></script>
+    <script>
+      window.addEventListener('DOMContentLoaded', () => {
+        const slot = document.getElementById('general-orbit-magnetometer');
+        const log = document.getElementById('log');
+        document.getElementById('remove').onclick = () => {
+          slot.replaceChildren();
+          log.textContent = 'Removed — React root unmounted, animation loop stopped.';
+        };
+        document.getElementById('add').onclick = () => {
+          window.GeneralOrbitMagnetometer.mount(slot, { sectionIndex: '[06]' });
+          log.textContent = 'Mounted again.';
+        };
+        document.addEventListener('gom-toggle', (e) => {
+          log.textContent = 'gom-toggle event: filtered = ' + e.detail.filtered;
+        });
+      });
+    </script>
+  </body>
+</html>

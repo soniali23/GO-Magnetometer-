@@ -1,0 +1,103 @@
+/* Demo-page chrome only — NOT part of the component. Approximates generalorbit.com. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: #12181e;
+  color: #eef1f2;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+.demo-page {
+  min-height: 100vh;
+  padding: 24px 40px 48px;
+  background:
+    radial-gradient(1200px 600px at 0% 0%, rgba(214, 65, 39, 0.1), transparent 60%),
+    #12181e;
+}
+
+.demo-bar {
+  display: flex;
+  max-width: 1200px;
+  margin: 0 auto;
+  border: 1px solid #373737;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.demo-brand {
+  padding: 18px 24px;
+  font-size: 19px;
+  text-transform: none;
+  letter-spacing: -0.01em;
+  font-weight: 500;
+  border-right: 1px solid #373737;
+}
+
+.demo-bar-cell {
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  border-right: 1px solid #373737;
+  color: #b5b5b5;
+}
+
+.demo-bar-link {
+  margin-left: auto;
+  border-right: 0;
+  border-left: 1px solid #373737;
+  color: #eef1f2;
+  text-decoration: none;
+}
+.demo-bar-link:hover {
+  background: #d64127;
+}
+
+.demo-note {
+  max-width: 1200px;
+  margin: 16px auto 0;
+  font-size: 12px;
+  color: #8f9499;
+}
+
+.demo-main {
+  padding: 96px 0 72px;
+}
+
+.demo-footer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-top: 24px;
+  border-top: 1px solid #373737;
+  font-size: 12px;
+  color: #8f9499;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 700px) {
+  .demo-page {
+    padding: 16px 16px 32px;
+  }
+  .demo-bar-cell:not(.demo-bar-link) {
+    display: none;
+  }
+  .demo-brand {
+    padding: 14px 16px;
+    font-size: 17px;
+  }
+  .demo-bar-link {
+    padding: 0 16px;
+    font-size: 12px;
+  }
+  .demo-main {
+    padding: 56px 0 48px;
+  }
+}
